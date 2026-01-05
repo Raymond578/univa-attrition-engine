@@ -27,6 +27,23 @@ UNiVA executes end‑to‑end ML experiments (Phase 1–6) using a YAML config:
 5. Run fairness audit (group‑sliced metrics)
 6. Generate GenAI documentation bundle (optional)
 
+## Executive summary
+UNiVA is a configuration-driven (YAML) machine learning engine designed to run end-to-end experiments 
+on tabular datasets across multiple domains. It supports both classification and regression tasks, automatically 
+executes a standardized workflow (data-quality gating, preprocessing, modeling, evaluation, artifact generation, 
+fairness auditing, and GenAI narrative outputs), and produces reproducible evidence for technical and business stakeholders.
+
+For this capstone, UNiVA is demonstrated on the university attrition dataset to answer two complementary questions:
+- Classification: Who is likely to Drop out / Remain Enrolled / Graduate?
+- Regression (severity proxy): How severe is the risk/impact based on a continuous target derived from the same domain?
+
+Final verified runs:
+- Classification run_id: 20260105_010323_student_dropout_classification
+	- **best model:** log_reg
+- Regression run_id: 20260105_014603_student_dropout_regression
+	- **best model:** lin_reg
+
+
 ---
 
 ## Problem Statement (Capstone framing)
@@ -104,7 +121,7 @@ If you already have a `requirements.txt`:
 pip install -r requirements.txt
 ```
 
-If not, generate it from your environment (recommended for submission):
+If not, generate it from your environment:
 ```bash
 pip freeze > requirements.txt
 ```
@@ -113,7 +130,7 @@ pip freeze > requirements.txt
 Set an environment variable or use a `.env` file if your project supports it:
 - `OPENAI_API_KEY=...`
 
-If the key is missing, UNiVA should **skip GenAI gracefully** (or run in dry mode depending on config).
+If the key is missing, UNiVA should **skip GenAI gracefully** (or run in dry run mode using config).
 
 ---
 
@@ -178,7 +195,7 @@ For each run, include:
 - Fairness summary + subgroup performance (if enabled)
 - GenAI summaries (if enabled)
 
-Your run bundles (classification + regression) are ideal “capstone evidence packages”.
+Your run bundles (classification + regression) are ideal “capstone evidence packages” to base inferences or evaluation of the dataset.
 
 
 ### Final Demo Run Results (from saved artifacts)
@@ -284,8 +301,16 @@ Notebooks are the **human‑facing layer** (EDA/explanation). To stay consistent
 - run the official CLI where needed
 - read official artifacts from `reports/` and `models/`
 
----
+Notebooks are utilized in laying the groundwork for the development of a working system.
 
+---
+## AI Assistance Disclosure (Academic Integrity)
+AI tools (chatGPT) were used as a support aid for ideation, project planning, scope refinement,
+documentation draftingfrom the author'siputs, crash course learning guidance, and troubleshooting.
+The author independently reviewed, edited, tested, and verifiedall AI-assisted materials and 
+takes full responsibility for the final submission.
+
+---
 ## Troubleshooting
 - Missing columns: run Phase 1 and read `reports/<domain>/<run_id>/data_quality.md` for remediation.
 - GenAI enabled but no key: GenAI should skip gracefully (or run in dry mode depending on config).
