@@ -1,0 +1,94 @@
+# UNiVA Standard YAML (Classification + Regression)
+# This template is backward-compatible with older schemas:
+# - You may still use prediction.task_type + prediction.target_column
+# - But prefer task.type + target.column going forward
+
+meta:
+  domain_label: "your_domain_name"
+  description: "Short description of this dataset/experiment"
+
+# Choose one: classification | regression | clustering (clustering placeholder)
+task:
+  type: "classification"
+
+random_state: 42
+
+paths:
+  # You can point raw_data to either raw or processed CSVs
+  raw_data: "data/raw/your_dataset.csv"
+
+data:
+  # CSV separator (default ';' if omitted)
+  sep: ","
+
+target:
+  # Preferred target field name
+  column: "Target"
+
+# Backward-compatible aliases (optional; don't set if using target.column above)
+prediction:
+  # multiclass | binary | regression | clustering
+  task_type: "multiclass"
+  target_column: "Target"
+
+split:
+  test_size: 0.2
+  random_state: 42
+  stratify: true   # classification only; ignored for regression
+
+features:
+  numeric_scaled: []
+  categorical_raw: []
+  binary_flags: []
+
+modeling:
+  # Leave empty for default set per task:
+  #  - classification: [log_reg, random_forest, grad_boost]
+  #  - regression:     [lin_reg, ridge, random_forest, grad_boost]
+  models_to_train: []
+
+metrics:
+  # classification: macro_f1 | f1_macro | accuracy ...
+  # regression: rmse | mae | r2
+  primary: "macro_f1"
+
+reporting:
+  learning_curve:
+    enabled: true
+    cv: 3
+    min_train_rows: 50
+    require_min_class_count_ge_cv: true
+
+feature_selection:
+  enabled: false
+  method: "embedded_l1"   # embedded_l1 | variance
+  params:
+    threshold: "median"
+    # classification embedded_l1 params:
+    C: 1.0
+    # regression embedded_l1 params:
+    alpha: 0.001
+
+dimensionality:
+  enabled: false
+  method: "pca"
+  params:
+    n_components: 10
+
+fairness:
+  enabled: false
+  min_group_size: 30
+  sensitive_features: []  # e.g. ["Gender", "Age"]
+  age_bins: [0, 18, 25, 35, 45, 60, 200]
+
+  # Regression-only controls (optional)
+  regression_metrics: ["rmse", "mae", "residual_mean"]
+  max_groups_heatmap: 30
+
+data_quality:
+  mode: "warn"  # warn | fail
+  # optional thresholds here...
+
+genai:
+  enabled: false
+  # Configure OPENAI_API_KEY via .env if enabled

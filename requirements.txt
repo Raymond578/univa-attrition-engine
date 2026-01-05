@@ -1,0 +1,12 @@
+pandas
+numpy
+scikit-learn
+matplotlib
+seaborn
+pyyaml
+joblib
+shap
+flask
+tabulate
+python-dotenv
+openai

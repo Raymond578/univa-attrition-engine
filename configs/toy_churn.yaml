@@ -1,0 +1,96 @@
+meta:
+  domain_label: "toy_churn"
+
+mlops:
+  models_root: models
+  reports_root: reports
+
+data:
+  sep:  ","
+
+reporting:
+  learning_curve:
+    enabled: true
+    cv: 3
+    min_train_rows: 50
+    # Classification-only guard:
+    # Skip if minority class count < cv (StratifiedKFold folds can become single-class)
+    require_min_class_count_ge_cv: true
+
+paths:
+  raw_data: "data/raw/toy_churn.csv"
+  processed_data: "data/processed/toy_churn_processed.parquet"
+
+random_state: 42
+
+prediction:
+  task_type: "binary"
+  target_column: "Churn"
+  classes: ["No", "Yes"]
+  positive_class: "Yes"
+
+features:
+  id_columns: []
+
+  numeric_scaled:
+    - "Age"
+    - "TenureMonths"
+    - "MonthlyCharges"
+
+  categorical_raw:
+    - "ContractType"
+    - "PaymentMethod"
+
+  binary_flags: []
+  ignore: []
+  derived: []
+
+task:
+  type: "classification"
+
+modeling:
+  models_to_train: ["log_reg","random_forest","grad_boost"]
+  class_imbalance:
+    strategy: "class_weight"
+
+metrics:
+  primary: "macro_f1"
+  secondary:
+    - "accuracy"
+    - "weighted_f1"
+
+feature_engineering:
+  enabled: true
+  missing_indicators: true
+  winsorize:
+    enabled: false
+  rare_categories:
+    enabled: false
+  log1p:
+    enabled: false
+    columns: []
+  binning:
+    enabled: false
+    columns: []
+
+feature_selection:
+  enabled: false
+
+dim_reduction:
+  enabled: false
+
+fairness:
+  enabled: false
+
+genai:
+  enabled: false
+
+data_quality:
+  mode: "warn"
+  enforce_feature_lists: true
+  allow_extra_columns: true
+  allow_missing_columns: false
+  target_required: true
+  max_missing_rate: 0.20
+  duplicate_rows: "warn"
+  label_issues: "warn"

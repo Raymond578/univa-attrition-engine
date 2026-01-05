@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+
+# Jupyter
+.ipynb_checkpoints/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Artifacts / outputs (you can choose what to keep)
+models/
+reports/
+logs/
+predictions.csv
+
+# If you want to keep reports but not GenAI prompts/caches:
+# reports/**/genai/prompts/
+# reports/**/genai/cache/
+
+# Optional: keep only "latest" pointers if you generate them
+# models/**/latest.json

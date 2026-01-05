@@ -1,0 +1,162 @@
+schema_version: 1
+
+meta:
+  domain_label: "student_dropout_severity_regression"
+  dataset_name: "Student Dropout"
+  description: >
+    Regression — predict severity/progress as a continuous outcome.
+    Target = Curricular units 2nd sem (grade). Same dataset, config-driven UNiVA pipeline.
+
+data:
+  sep: ";"
+  
+mlops:
+  models_root: models
+  reports_root: reports
+
+paths:
+  raw_data: "data/raw/students_raw.csv"
+  processed_data: "data/processed/students_processed.parquet"
+
+random_state: 42
+
+task:
+  type: "regression"
+
+prediction:
+  task_type: "regression"
+  target_column: "Curricular units 2nd sem (grade)"
+
+split:
+  test_size: 0.2
+  random_state: 42
+  stratify: false
+
+data_quality:
+  mode: "fail"
+  enforce_feature_lists: true
+  allow_extra_columns: true
+  allow_missing_columns: false
+  target_required: true
+  max_missing_rate: 0.20
+  duplicate_rows: "warn"
+  label_issues: "warn"
+
+reporting:
+  learning_curve:
+    enabled: false
+    cv: 3
+    min_train_rows: 50
+    require_min_class_count_ge_cv: false
+  permutation_importance:
+    enabled: false
+    top_n: 20
+    n_repeats: 3
+    max_rows: 2000
+
+features:
+  id_columns: []
+  numeric_scaled:
+    - "Previous qualification (grade)"
+    - "Admission grade"
+    - "Age at enrollment"
+    - "Curricular units 1st sem (credited)"
+    - "Curricular units 1st sem (enrolled)"
+    - "Curricular units 1st sem (evaluations)"
+    - "Curricular units 1st sem (approved)"
+    - "Curricular units 1st sem (grade)"
+    - "Curricular units 1st sem (without evaluations)"
+    - "Curricular units 2nd sem (credited)"
+    - "Curricular units 2nd sem (enrolled)"
+    - "Curricular units 2nd sem (evaluations)"
+    - "Curricular units 2nd sem (approved)"
+    # NOTE: target column removed from features to avoid leakage:
+    # - "Curricular units 2nd sem (grade)"
+    - "Curricular units 2nd sem (without evaluations)"
+    - "Unemployment rate"
+    - "Inflation rate"
+    - "GDP"
+  categorical_raw:
+    - "Marital status"
+    - "Application mode"
+    - "Application order"
+    - "Course"
+    - "Daytime/evening attendance"
+    - "Previous qualification"
+    - "Nacionality"
+    - "Mother's qualification"
+    - "Father's qualification"
+    - "Mother's occupation"
+    - "Father's occupation"
+    - "Displaced"
+    - "Educational special needs"
+    - "Debtor"
+    - "Tuition fees up to date"
+    - "Gender"
+    - "Scholarship holder"
+    - "International"
+  binary_flags: []
+  ignore: []
+  derived: []
+
+feature_engineering:
+  enabled: true
+  missing_indicators: true
+  winsorize:
+    enabled: true
+    lower_quantile: 0.01
+    upper_quantile: 0.99
+  rare_categories:
+    enabled: true
+    min_freq: 0.01
+    other_label: "__OTHER__"
+  log1p:
+    enabled: false
+    columns: []
+  binning:
+    enabled: false
+    columns: []
+    n_bins: 5
+    strategy: "quantile"
+
+feature_selection:
+  enabled: true
+  method: embedded_l1
+  params:
+    C: 1.0
+    threshold: median
+
+dim_reduction:
+  enabled: true
+  method: pca
+  n_components: 0.95
+  random_state: 42
+
+modeling:
+  models_to_train: ["lin_reg", "ridge", "random_forest", "grad_boost"]
+
+metrics:
+  primary: "rmse"
+  secondary: ["mae", "r2"]
+
+fairness:
+  enabled: true
+  sensitive_features: ["Gender", "Age at enrollment"]
+  age_bins: [0, 18, 25, 35, 45, 60, 200]
+  min_group_size: 30
+
+genai:
+  enabled: true
+  generate: ["eda_summary", "data_dictionary", "model_interpretation"]
+  model: "gpt-4.1-mini"
+  temperature: 0.2
+  max_tokens: 2200
+  cache: false
+  save_prompts: true
+  dry_run: false
+  max_columns: 80
+  schema_top_n: 80
+  max_numeric_cols: 80
+  categorical_top_n_cols: 25
+  categorical_top_k_values: 6
+  include_dataset_remediation: true

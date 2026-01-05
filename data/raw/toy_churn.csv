@@ -1,0 +1,13 @@
+Age,TenureMonths,MonthlyCharges,ContractType,PaymentMethod,Churn
+22,3,1200,Month-to-month,GCash,Yes
+45,48,2500,Two year,Credit Card,No
+36,12,1800,One year,Cash,No
+28,6,1500,Month-to-month,GCash,Yes
+52,72,3200,Two year,Bank Transfer,No
+41,30,2100,One year,Credit Card,No
+30,18,1900,One year,Cash,No
+26,9,1600,Month-to-month,GCash,Yes
+60,96,4000,Two year,Bank Transfer,No
+33,15,1750,Month-to-month,Cash,Yes
+39,27,2050,One year,Credit Card,No
+24,4,1300,Month-to-month,GCash,Yes
